@@ -1,0 +1,1 @@
+A terminal based recreation of Conway's Game of Life written in c using the ncurses library. This project serves as a learning exercise focused on understanding game development essentials and the ncurses library, with plans to expand and add features over time.

@@ -1,8 +1,7 @@
 #include "../include/gameboard.h"
+#include "../include/timing.h"
 #include <ncurses.h>
 #include <time.h>
-
-#define DT 1
 
 int main() {
     int row, col, border_size;
@@ -22,16 +21,16 @@ int main() {
     init_board(&board, row, col, border_size);
 
     clock_t current_t, next_t;
-    current_t = clock() / 1000;
+    current_t = get_current_ms();
     while ((ch = getch()) != 'q') {
 
         draw_baord(board);
 
         next_board(&board);
 
-        while ((next_t = clock() / 1000) < current_t + DT) {
+        while ((next_t = get_current_ms()) < current_t + MS_PER_TICK) {
         }
-        current_t += DT;
+        current_t += MS_PER_TICK;
 
         refresh();
 
